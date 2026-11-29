@@ -8,7 +8,7 @@
  *
  * This repo previously had no way to cut its own release artifact — the
  * 0.1.0 ZIP on the hub was built by hand. Adapted from
- * `omadia-channel-teams/scripts/build-zip.mjs` (byte5ai/omadia-channel-teams),
+ * `idaria-channel-teams/scripts/build-zip.mjs` (byte5ai/idaria-channel-teams),
  * simplified for this plugin's much smaller surface (no `appPackage/`,
  * `assets/`, or `skills/` — this is a purely declarative LLM-provider
  * manifest, no runtime provider code).
