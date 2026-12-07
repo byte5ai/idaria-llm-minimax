@@ -16,15 +16,12 @@
  * ## Archive layout: FLAT, on purpose
  *
  * The archive root holds `manifest.yaml`, `package.json`, `README.md` and
- * `dist/` directly — no wrapping `<id>-<version>-package/` directory. This
- * matches the live 0.1.0 artifact byte-for-byte (verified by downloading and
- * diffing it before writing this script), including that `package.json`
- * ships as-is with `devDependencies` intact — unlike `channel-teams`, this
- * plugin has never stripped them, so this script doesn't start now.
+ * `dist/` directly — no wrapping `<id>-<version>-package/` directory.
+ * `package.json` is written without `devDependencies` and `scripts` (ADR 0405 §7).
  */
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const pkgRoot = process.cwd();
@@ -85,6 +82,12 @@ for (const rel of REQUIRED_FILES) {
   cpSync(src, join(stageDir, rel));
   console.log(`  + ${rel}`);
 }
+
+// --- package.json for the ZIP: runtime fields only (ADR 0405 §7) ------------
+// Nothing installs from a plugin ZIP; devDependencies and the repo's build/test
+// scripts stay out of the artefact.
+const { devDependencies: _dev, scripts: _scripts, ...runtimePkg } = pkg;
+writeFileSync(join(stageDir, 'package.json'), `${JSON.stringify(runtimePkg, null, 2)}\n`);
 
 for (const rel of REQUIRED_DIRS) {
   const src = join(pkgRoot, rel);
