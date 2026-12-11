@@ -2,13 +2,13 @@ schema_version: "1"
 
 identity:
   id: "@idaria/plugin-llm-minimax"
-  name: "MiniMax LLM Provider"
+  name: "MiniMax Model Provider"
   version: "0.4.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.minimax"
-  description: "Macht MiniMax (Flagship MiniMax-M3, 1M-Kontext) als admin-wählbaren, OpenAI-kompatiblen LLM-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code."
+  description: "Macht MiniMax (Flagship MiniMax-M3, 1M-Kontext) als vom Administrator wählbaren, OpenAI-kompatiblen Modell-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -27,17 +27,17 @@ compat:
 lifecycle:
   entry: "dist/plugin.js"
 
-# Declarative LLM-provider contribution. The kernel reads this block at
+# Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers MiniMax into the
 # LlmProviderCatalog + the dynamic model overlay. The API key is set centrally
-# on the admin Providers page (vault key `provider:minimax/api_key`), exactly
-# like the built-in OpenAI provider — NOT via per-plugin setup secrets, because
-# the orchestrator reads the key from its own (shared) vault scope.
+# on the Providers page of idaria Admin (vault key `provider:minimax/api_key`),
+# exactly like the built-in OpenAI provider — NOT via per-plugin setup secrets, because
+# the agent runtime reads the key from its own (shared) vault scope.
 llm_provider:
   id: "minimax"
   label: "MiniMax"
   wire_format: "openai-compatible"
-  # International endpoint. Operators in China override via the setup field
+  # International endpoint. Administrators in China override via the setup field
   # `minimax_base_url` → https://api.minimaxi.com/v1
   default_base_url: "https://api.minimax.io/v1"
   base_url_config_key: "minimax_base_url"
@@ -107,9 +107,9 @@ setup:
 playbook:
   when_to_use: |
     Installiere diesen Provider, um MiniMax-Modelle (M3 / M2.7) als
-    Orchestrator-/Sub-Agent-/Verifier-LLM auszuwählen. Nach der Installation
-    den API-Key auf der Admin-Providers-Seite hinterlegen und MiniMax dem
-    gewünschten Plugin (z.B. Orchestrator) zuweisen.
+    Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der Installation
+    den API-Key auf der Providers-Seite in idaria Admin hinterlegen und MiniMax dem
+    gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
 
 permissions:
   memory:
@@ -122,7 +122,7 @@ permissions:
     outbound:
       - "api.minimax.io"
       - "api.minimaxi.com"
-      # Operator-configured base URL (proxy/gateway/remote); the kernel allows its host.
+      # Administrator-configured base URL (proxy/gateway/remote); the kernel allows its host.
       - "$config.minimax_base_url"
   filesystem:
     scratch: false

@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/plugin.js",
   "types": "dist/plugin.d.ts",
-  "description": "Contributes MiniMax (flagship MiniMax-M3) as an admin-selectable, OpenAI-compatible LLM provider for idaria. Declarative provider plugin — registered from its manifest, no runtime provider code.",
+  "description": "Contributes MiniMax (flagship MiniMax-M3) as an administrator-selectable, OpenAI-compatible model provider for idaria. Declarative provider plugin — registered from its manifest, no runtime provider code.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",
