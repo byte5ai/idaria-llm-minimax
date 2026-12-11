@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage this connector into an uploadable hub ZIP.
+ * build-zip.mjs — stage this plugin into an uploadable store ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
@@ -10,7 +10,7 @@
  * 0.1.0 ZIP on the hub was built by hand. Adapted from
  * `idaria-channel-teams/scripts/build-zip.mjs` (byte5ai/idaria-channel-teams),
  * simplified for this plugin's much smaller surface (no `appPackage/`,
- * `assets/`, or `skills/` — this is a purely declarative LLM-provider
+ * `assets/`, or `skills/` — this is a purely declarative model-provider
  * manifest, no runtime provider code).
  *
  * ## Archive layout: FLAT, on purpose
