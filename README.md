@@ -4,7 +4,7 @@
 
 ### Run your idaria agents on MiniMax, including the 1M-context MiniMax-M3.
 
-A signed idaria plugin that adds MiniMax as a provider you pick on the admin Providers page. Declarative: no runtime code, the model list ships in the manifest.
+A signed idaria plugin that adds MiniMax as a provider you pick on the Providers page of idaria Admin. Declarative: no runtime code, the model list ships in the manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
@@ -36,8 +36,8 @@ A model plugin (kind `model`); only the kernel's model gateway calls it. It is a
 
 ## Install
 
-1. Install from the [idaria Hub](https://hub.idaria.ai) in the idaria admin UI (Store, Upload), or drop the built ZIP in directly.
-2. On the admin Providers page, paste your MiniMax API key. idaria stores it encrypted in the vault under `provider:minimax/api_key`.
+1. Install from the [idaria Hub](https://hub.idaria.ai) in idaria Admin (Store, Upload), or drop the built ZIP in directly.
+2. On the Providers page of idaria Admin, paste your MiniMax API key. idaria stores it encrypted in the vault under `provider:minimax/api_key`.
 3. Assign MiniMax and a model to an agent, one of its helpers, or the fact check.
 
 ## Configuration
