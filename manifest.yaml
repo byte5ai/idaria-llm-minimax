@@ -109,8 +109,8 @@ playbook:
   when_to_use: |
     Installiere diesen Provider, um MiniMax-Modelle (M3 / M2.7) als
     Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der Installation
-    den API-Key auf der Providers-Seite in idaria Admin hinterlegen und MiniMax dem
-    gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
+    den API-Key auf der Providers-Seite in idaria Admin hinterlegen und MiniMax mit
+    einem Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zuweisen.
 
 permissions:
   memory:
