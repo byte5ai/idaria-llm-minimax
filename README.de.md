@@ -4,13 +4,13 @@
 
 ### Betreibe deine idaria-Agenten auf MiniMax, inklusive MiniMax-M3 mit 1M-Kontext.
 
-Ein signiertes idaria-Plugin, das MiniMax als Provider auf der Admin-Providers-Seite verfügbar macht. Deklarativ: kein Laufzeit-Code, der Modellkatalog steckt im Manifest.
+Ein signiertes idaria-Plugin, das MiniMax als Provider auf der Providers-Seite in idaria Admin verfügbar macht. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
 [![TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Haupt-Repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Plugin-Hub**](https://hub.idaria.ai) · [**Modelle**](#modelle) · [**Installation**](#installation)
+[**Haupt-Repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**idaria Hub**](https://hub.idaria.ai) · [**Modelle**](#modelle) · [**Installation**](#installation)
 
 🇬🇧 This guide is also available [in English](./README.md).
 
@@ -18,7 +18,7 @@ Ein signiertes idaria-Plugin, das MiniMax als Provider auf der Admin-Providers-S
 
 ---
 
-idaria ist ein selbst-hostbares agentisches OS: stelle Multi-Agent-Teams aus signierten Plugins zusammen, betreibe sie auf der eigenen Maschine und erhalte für jede Aktion eine nachvollziehbare Spur. Dieses Plugin macht MiniMax zu einem der LLM-Provider, auf denen diese Agenten laufen. Haupt-Repo: [byte5ai/idaria](https://github.com/byte5ai/idaria).
+idaria ist ein selbst-hostbares agentisches OS: stelle Multi-Agent-Teams aus signierten Plugins zusammen, betreibe sie auf der eigenen Maschine und erhalte für jede Aktion eine nachvollziehbare Spur. Dieses Plugin macht MiniMax zu einem der Modell-Provider, auf denen diese Agenten laufen. Haupt-Repo: [byte5ai/idaria](https://github.com/byte5ai/idaria).
 
 ## Modelle
 
@@ -36,24 +36,24 @@ Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf
 
 ## Installation
 
-1. Installiere über den [Plugin-Hub](https://hub.idaria.ai) in der idaria-Admin-UI (Store, Upload), oder lade das gebaute ZIP direkt hoch.
-2. Trage auf der Admin-Providers-Seite deinen MiniMax-API-Key ein. idaria legt ihn verschlüsselt im Vault unter `provider:minimax/api_key` ab.
-3. Weise MiniMax und ein Modell einem Agenten zu: dem Orchestrator, einem Sub-Agenten oder dem Verifier.
+1. Installiere über den [idaria Hub](https://hub.idaria.ai) in idaria Admin (Store, Upload), oder lade das gebaute ZIP direkt hoch.
+2. Trage auf der Providers-Seite in idaria Admin deinen MiniMax-API-Key ein. idaria legt ihn verschlüsselt im Vault unter `provider:minimax/api_key` ab.
+3. Weise MiniMax und ein Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zu.
 
 ## Konfiguration
 
 | Setup-Feld | Pflicht | Default | Hinweis |
 | --- | :---: | --- | --- |
-| `minimax_base_url` | nein | `https://api.minimax.io/v1` | Betreiber in China nutzen `https://api.minimaxi.com/v1`. |
+| `minimax_base_url` | nein | `https://api.minimax.io/v1` | Administratoren in China nutzen `https://api.minimaxi.com/v1`. |
 
-Der Key wird zentral auf der Providers-Seite gesetzt, nicht pro Plugin, damit der Orchestrator ihn aus dem geteilten Vault-Scope liest.
+Der Key wird zentral auf der Providers-Seite gesetzt, nicht pro Plugin, damit die Agentenlaufzeit ihn aus dem geteilten Vault-Scope liest.
 
 ## Aus dem Quellcode bauen
 
 ```bash
 npm ci
 npm run build   # tsc, schreibt dist/
-npm test        # prüft manifest.yaml gegen die Core-Invarianten
+npm test        # prüft manifest.yaml gegen die Kernel-Invarianten
 ```
 
 `npm ci` ist das ganze Setup: Die Typen kommen aus `@idaria/plugin-api` von npm, exakt gepinnt in `devDependencies`. Diese Version ist zugleich die Untergrenze von `compat.core` in `manifest.yaml`; `npm run package` bricht bei Abweichung ab, beide also zusammen anheben. `@idaria/plugin-api` und `@idaria/llm-provider` stellt der idaria-Host zur Laufzeit bereit (optionale Peer-Dependencies).

@@ -1,7 +1,7 @@
 /**
  * Validates manifest.yaml's `llm_provider` block against the same invariants
- * the idaria core model registry enforces, so the plugin can't ship a manifest
- * that core would reject at load.
+ * the idaria kernel's model registry enforces, so the plugin can't ship a manifest
+ * that the kernel would reject at load.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
